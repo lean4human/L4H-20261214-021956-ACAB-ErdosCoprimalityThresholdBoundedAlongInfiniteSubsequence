@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时各项都是零，得到的空候选集合不会提供见证。n=1 时首个幂减一为 1，故 h(1)=2。",
+      "clause": "positive-exponents",
+      "conclusion": "每个满足阈值不等式的见证都属于原题的正整数域。h 对自然数的局部定义允许书写 h(0)，量词条件排除了它。",
+      "definitions": "n 在指数位置，对每个底数 a 计算 a^n−1。同一见证 n 同时决定整列幂与 h 的输入。",
+      "dependencies": "Mathlib 用自然数幂和减法解释项。由 a≥2 且 n≥1 得 a^n≥2，减去一的语义与原题一致。",
+      "hypotheses": "仅要求见证 n 大于或等于 1，无需 n 为素数、奇数或梅森素数的指数。",
+      "nonvacuity": "正整数域无上界，对任意自然数截点 N 都有正整数 n≥N。是否同时满足阈值界是原题的实质。",
+      "quantifiers": "定义令每个正整数指数 n 都有一个阈值。命题中，每个截点 N 各选一个 n，并用 1 ≤ n 限定它。",
+      "scope_and_credit": "正指数范围来自原刊第 199 页的定义和引理。E770 的无穷远问题对 n=0、1 的有限处约定不敏感。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 的端点 m=2 已可行。n≥2 时 m=2 的单项大于一，故此时最小端点至少为三。",
+      "clause": "least-endpoint",
+      "conclusion": "h(n) 是第一个可行端点。若某个 m 可行，则 h(n)≤m，且 h(n) 自身也使相应 gcd 等于一。",
+      "definitions": "对非空自然数集合，sInf 是集合的最小元。这里它给出整体最大公约数第一次达到一的右端点。",
+      "dependencies": "自然数集合的良序及非空时的 sInf 语义保证最小元。原刊用的有限域根数界给出非空性的独立论证。",
+      "hypotheses": "端点 m≥2 以及对应整列 gcd 等于一共同定义可行性。原刊第 199 页引理保证每个正 n 有可行端点。",
+      "nonvacuity": "取 m=n+1。共同素因子若在区间内便无法整除其自身作底数的幂减一，否则会使次数 n 的多项式拥有 n+1 个不同的模素数根。",
+      "quantifiers": "固定 n 后，m 在满足下界与 gcd 条件的自然数中变化。sInf 的选择逐个 n 作出，外层固定界 B 对所有 n 共用。",
+      "scope_and_credit": "该引理给出每个 n 的上界 n+1，随 n 增长。Erdős 第 200 页的提问需要对无穷多个指数共用一个界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=2 时求单项的 gcd。m=3 时区间只含 2 和 3，正好得到文献单列的两底数 gcd 问题。",
+      "clause": "whole-list-gcd",
+      "conclusion": "条件是没有素数能整除全列。它可由某一对互素推出，也允许任意两项分别有不同的公因子。",
+      "definitions": "Finset.Icc 2 m 含两个端点。Finset.gcd 聚合映射 a ↦ a^n−1 的全部值，并要求这个唯一的整体最大公约数等于一。",
+      "dependencies": "固定代码用 Finset.gcd 的映射参数。其整除刻画是 d 整除结果当且仅当 d 整除每个映射值，故是否去重不影响结果。",
+      "hypotheses": "端点 m≥2 保证区间非空。正指数使每个条目 a^n−1 都是正整数。原刊引理也从一个整除所有项的素数出发。",
+      "nonvacuity": "n=2 时底数 2 与 3 产生 3 和 8，gcd 为一。一般正 n 的可行端点由原刊的模素数根数论证保证。",
+      "quantifiers": "在每一组固定的 n 和 m 下，底数 a 遍历从 2 到 m 的全体整数。判断一个数是不是共同因子时，需要检查它是否整除区间中每一项。",
+      "scope_and_credit": "Erdős 在第 199 页定义全列 gcd，第 200 页另用 H(n) 记存在一对互素的阈值。E770 网页的 mutually coprime 应按前者理解。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B 为 0 或 1 时不能界住任何 h(n)。B 为 2 时只界住 h(1)，因而不能满足 N=2 的要求。",
+      "clause": "fixed-bound",
+      "conclusion": "一个自然数界适用于任意远处的一批正指数。量词没有指定 B 的数值，也没有要求对每个指数成立。",
+      "definitions": "B 约束从全列 gcd 得出的最小右端点 h(n)。自然数 B 经嵌入整数可直接作为双语题面的固定整数界。",
+      "dependencies": "把整数界换成自然数界只用 h(n) 的下界和自然数在整数中的序嵌入，无需额外的数论假设。",
+      "hypotheses": "若整数 B 有见证，由 h(n)≥2 可得 B≥2，故限制 B 为自然数保留所有可行选择。",
+      "nonvacuity": "任意有限界的选择都有实质条件。逐个指数使用 n+1 的上界不能给出一个对任意截点通用的 B。",
+      "quantifiers": "界 B 由最外层存在量词绑定，位于整个 ∀ N 之外。改变截点可以改变指数见证，各截点共用同一个 B。",
+      "scope_and_credit": "第 611 帖的条件论证指定 B=3，证明方向指向原题的肯定答案。原题保留任一固定自然数界的选择。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限多个小指数即使达到同一界也无法满足全部截点。N=0 时的正性条件避免用指数零代替正指数。",
+      "clause": "infinitely-many-exponents",
+      "conclusion": "按前一见证加一选下一截点，可以得到严格递增的有界阈值子序列。任何这样的无穷子序列也为每个截点提供见证。",
+      "definitions": "满足界值的正整数集合无限，当且仅当它在自然数序中无上界。若有上界，它是有限初段的子集。",
+      "dependencies": "这里用到自然数有限初段和无界集合的等价刻画。Lean 的闭合语句通过基本量词和次序展开这一定义。",
+      "hypotheses": "N 在自然数域中任意取值，且 n 包含截点本身。严格超过截点也等价，可把每次请求的截点换成 N+1。",
+      "nonvacuity": "若见证只有有限多个，取它们最大值再加一就违反定义。此性质明确区分无穷复现与有限算例。",
+      "quantifiers": "固定 B 后，对每个自然数 N 存在 n，满足 n≥N、n≥1 及 h(n)≤B。n 可以依赖 N，B 在选取 N 前固定。",
+      "scope_and_credit": "Erdős 所问为阈值是否趋于无穷的否定方向。原刊提到奇数指数下阈值无界，这与某一界反复达到可以并存。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号允许 h(n)=B。否定把 ≤ 变成严格的 >。删去 n=0、1 的有限初段不改变任何一个方向。",
+      "clause": "boundedness-direction",
+      "conclusion": "证明 wishpool_target_prop 得到非发散。证明 ¬ wishpool_target_prop 得到发散，与 E770 索引第二问的肯定方向相同。",
+      "definitions": "以 h(n)≤B 作为子序列入选条件，有限的自然数阈值趋于无穷正是最终严格超过每个自然数界。",
+      "dependencies": "固定的上游 Erdos770.erdos_770.parts.ii 表述发散，定义入口取 m>2。对 n≥2，m=2 本来就不合格，重复值也不改变 gcd，因此渐近范围相同。该上游声明的证明体仍为 sorry。",
+      "hypotheses": "原题仅用正指数和整体 gcd 的阈值定义。无条件判定该命题，无需指定 B=3 或增加任何数论前提。",
+      "nonvacuity": "已知 h(1)=2 或许多 h(n)=3 的算例不足以判断任意截点。仅展示任意大的阈值，也不足以让每个界最终失效。",
+      "quantifiers": "肯定式为 ∃ B ∀ N ∃ n。否定后，对每个 B 都有截点 N，使所有满足 n≥max(1,N) 的 n 都有 B<h(n)。",
+      "scope_and_credit": "1974 年原问保留开放问题分类。第 611 帖的梅森素数条件论证及 Ailon–Rudnick 的整数猜想均指向阈值三这一增强方向，本次固定材料没有给出无条件判决。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "259a878948ba691502f26434f0267d3edf034ef2764bb2c946863c60fc6a0936",
+  "repository": "lean4human/L4H-20261214-021956-ACAB-ErdosCoprimalityThresholdBoundedAlongInfiniteSubsequence",
+  "reviewer_operation": "site-review-EWz3t6r4A-gIi-R3x8Uc_GD8MastiJfs0ML2bpR0v9w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "我对照了 Rényi 档案中 1974 年正式印刷版的扫描页与核读登记。书目键 Er74b 回指 Paul Erdős 的 Mathematica Balkanica 4.32，197–202。第 199 页末段给出 h 的定义，第 200 页以 “It is possible” 起首段落的第二句为 “I can not prove that h(n) does not tend to infinity.” 其前一句讨论 A(n) 与 h(n) 相等的判据。后段另引入 H(n) 并提出阈值三的增强问题。本站以一个闭合命题的正反方向判定这句关于 h 的完整问题。https://users.renyi.hu/~p_erdos/1974-27.pdf#page=4\n\n冻结稿与 Target.lean 逐字对上同一提交的未截断 Git blob 缓存，管理详情与冻结坐标都为 revision 3。中英两种题名、题面、假设和来源说明与管理详情相同。Erdős 是原刊提问者，Bloom 是索引编者。管理引文逐条核实为原刊出处及作者年份、索引开放记载、条件论证背景。索引第二问写 “Does liminf h(n)=∞?”，开放状态日期 2025-08-31 取自固定索引状态记录。数论、研究论文、开放问题和 Erdős 问题系列四项分类与原件相符。https://www.erdosproblems.com/770\n\n第 611 帖在 2025 年 9 月 19 日由 StijnC 发布，管理引文写作 Stijn C.。若 q=2^p−1 为梅森素数，p 为素数，2 在模 q 乘法群中的阶为 p。模 q 的 p 次单位根恰为 2 的前 p 个幂，3 不在其中，因此 gcd(2^p−1,3^p−1)=1，且 h(p)=3。只有无穷多个梅森素数的前提才给出无穷多个这种指数。该引文保留普通背景角色。https://www.erdosproblems.com/forum/thread/770#post-611\n\nAilon–Rudnick 的 Acta Arithmetica 113.1（2004）第 31 页 Conjecture A 取底数 2、3 可推出同一个阈值三命题。该文定理 1 处理复多项式。Zeng 的第 133 条公开声明给出部分界和大素数判据的适用范围，并明说 liminf 未解决。原刊的 n+1 上界及奇数指数无界也各自只覆盖背景性质。https://www.math.tau.ac.il/~rudnick/papers/aa113-1-03.pdf#page=1 https://www.erdosproblems.com/forum/thread/770/proof-claims#proof-claim-133\n\n在固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b，已核对 E770 文件的 Apache-2.0 头、定义和第 60–63 行。part ii 的发散声明对应本站目标的否定，证明体为 sorry。阈值三声明同样为 sorry。源文件许可涵盖代码。所核材料未给出本站目标的完整无条件外部证明或否证，当前管理引文缺省解答角色与证据相符。本站的成立或不成立状态须由固定题仓目标的正式证明 CI 与同次产物确认。本次审核范围为冻结内容和来源。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/770.lean#L38-L76",
+  "source_digest": "804847289cdfe65748db6eacad2bff0910bcc8ab5100588c00d2ca5f76362a46",
+  "target_id": "proposition"
+}

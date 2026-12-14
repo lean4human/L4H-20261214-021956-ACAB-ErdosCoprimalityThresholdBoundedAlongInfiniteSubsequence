@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$",
+      "id": "positive-exponents",
+      "lean_fragment": "1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least integer $m\\ge 2$",
+      "id": "least-endpoint",
+      "lean_fragment": "sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(2^n-1,3^n-1,\\ldots,m^n-1)=1$ 的最小整数 $m\\ge 2$。这里取整个数列的最大公约数。",
+      "id": "whole-list-gcd",
+      "lean_fragment": "(Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "固定整数 $B$",
+      "id": "fixed-bound",
+      "lean_fragment": "∃ B : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for infinitely many positive integers $n$?",
+      "id": "infinitely-many-exponents",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ,\n  1 ≤ n ∧ N ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "无穷多个正整数 $n$ 满足 $h(n)\\le B$",
+      "id": "boundedness-direction",
+      "lean_fragment": "∃ B : ℕ, ∀ N : ℕ, ∃ n : ℕ,\n  1 ≤ n ∧ N ≤ n ∧ h n ≤ B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fee68c2c9e112fe9361380e9400252851566c789",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies one bound and asks for a positive exponent at or beyond every cutoff. A proof establishes recurring boundedness. A disproof establishes divergence to infinity.",
+      "credit": "Paul Erdős posed the question in Section II of his 1974 paper. Stijn C. later gave a conditional argument for the stronger bound of three, assuming infinitely many Mersenne primes.",
+      "motivation": "Erdős asked whether the smallest endpoint giving a collective greatest common divisor of one returns below a common ceiling at arbitrarily large exponents.",
+      "statement": "Is there a fixed integer $B$ such that $h(n)\\le B$ for infinitely many positive integers $n$?",
+      "title": "Erdős’s question on an infinite bounded subsequence of the collective coprimality threshold"
+    },
+    "zh": {
+      "contribution": "Lean 先固定一个上界，再要求对每个截点都能找到达到或越过该点的正整数指数。证明确立无穷次有界，否证确立阈值趋于无穷。",
+      "credit": "保罗·埃尔德什在 1974 年论文第二节提出此问。Stijn C. 后来在无穷多个梅森素数的假设下论证了固定上界可取三的更强命题。",
+      "motivation": "连续底数的幂减一何时第一次整体互素，由最小右端点刻画。埃尔德什问，指数任意大时，这个端点能否反复落在同一个上界内。",
+      "statement": "是否存在固定整数 $B$，使得无穷多个正整数 $n$ 满足 $h(n)\\le B$？",
+      "title": "埃尔德什关于整体互素阈值是否存在无穷有界子序列的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-021956-ACAB-ErdosCoprimalityThresholdBoundedAlongInfiniteSubsequence",
+  "review_scope": {
+    "boundary_cases": "n=1 时 h(1)=2。n≥2 时单项 2^n−1 大于 1，因此 h(n)≥3。B=0、1 没有见证，B=2 只有 n=1。N=0 与 N=1 都要求正指数，闭区间取端点 m=2 时含且仅含底数 2。",
+    "correspondence": {
+      "conclusion": "所问是某个固定界在任意远处仍能容纳一个阈值。Lean 证明该存在命题给出肯定答案。证明其否定等价于每个固定界最终被所有阈值严格超过，亦即 h(n) 趋于无穷。",
+      "correspondence": "英文和中文管理原串分别与冻结稿的题面和假设逐字一致。指定 KaTeX 0.19.1 严格渲染通过 14 处公式。每种语言题面 3 处、假设 4 处，均保留 h(n)≤B、m≥2 及整列 gcd 等于 1。MathML 确认底数 2、3、m 均带指数 n。",
+      "definitions": "印刷页 199 末段从底数 2 开始定义整体最大公约数首次等于 1 的右端点。同页引理给出可行右端点 n+1。Lean 取闭区间 Finset.Icc 2 m 的 Finset.gcd，再在可行自然数端点中取 sInf。https://users.renyi.hu/~p_erdos/1974-27.pdf#page=3",
+      "hypotheses": "指数 n 为正整数，底数为从 2 到 m 的整数，端点 m 至少为 2。固定界 B 对所有截点共用。由 h(n) 至少为 2，可把整数界限制为自然数界。没有素性或梅森素数假设。",
+      "reviewer": "site-review-EWz3t6r4A-gIi-R3x8Uc_GD8MastiJfs0ML2bpR0v9w",
+      "scope": "本条对应 E770 第二问的非发散方向。密度、较大移位素数判据及成对阈值 H 的增长属于同刊其他问题。固定上界 3 是增强命题。第 611 帖仅在无穷多个梅森素数的假设下覆盖它。https://www.erdosproblems.com/forum/thread/770#post-611",
+      "source_statement": "Paul Erdős, Remarks on some problems in number theory, Mathematica Balkanica 4.32 (1974), 197–202，印刷页 200（PDF 第 4 页）第二节第三段第二句，原文为 “I can not prove that h(n) does not tend to infinity.” https://users.renyi.hu/~p_erdos/1974-27.pdf#page=4"
+    },
+    "dependencies": "冻结声明只用 Mathlib 的自然数运算、有限闭区间、有限集的 gcd 和自然数下确界。已核对固定字节及这些构造的数学含义。正式目标精化和证明验收由题仓 CI 及同一运行和尝试的产物确认。",
+    "domains": "Lean 的 B、N、n、m 与底数均在自然数中。以 1 ≤ n 筛掉零指数，N 可为零。底数和指数的下界使 a ^ n − 1 的自然数减法与普通整数减法一致。",
+    "nonvacuity": "任取正指数 n，m=n+1 可行。若素数 p 整除这些幂减一，p≤n+1 时把 p 当底数即矛盾。p>n+1 时 1 到 n+1 给出有限域中多项式 X^n−1 的 n+1 个相异根，超过次数 n。于是候选集合非空，且 h(n) 有限并取到最小值。",
+    "preparer": "site-publication-fee68c2c9e112fe9361380e9400252851566c789",
+    "reviewer": "site-review-EWz3t6r4A-gIi-R3x8Uc_GD8MastiJfs0ML2bpR0v9w",
+    "source_sha256": "804847289cdfe65748db6eacad2bff0910bcc8ab5100588c00d2ca5f76362a46",
+    "target_digest": "38ec6870ecfe057c1bbd523246212cd1c6bc16872f1f32942caa31b5b3dd1025"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section II, printed page 200, second sentence of the paragraph beginning “It is possible”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős asked about nondivergence. Stijn C. gave a conditional argument using infinitely many Mersenne primes for the stronger threshold-three assertion.\n埃尔德什提出阈值的非发散问题。Stijn C. 在存在无穷多个梅森素数的条件下论证了更强的阈值三命题。",
+    "revision": "fee68c2c9e112fe9361380e9400252851566c789",
+    "sha256": "804847289cdfe65748db6eacad2bff0910bcc8ab5100588c00d2ca5f76362a46"
+  },
+  "source_digest": "804847289cdfe65748db6eacad2bff0910bcc8ab5100588c00d2ca5f76362a46",
+  "sources": {
+    "README.md": {
+      "sha256": "804847289cdfe65748db6eacad2bff0910bcc8ab5100588c00d2ca5f76362a46"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h (n : ℕ) : ℕ :=\n  sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1}\n∃ B : ℕ, ∀ N : ℕ, ∃ n : ℕ,\n  1 ≤ n ∧ N ≤ n ∧ h n ≤ B\n)\n",
+    "state": "preparing",
+    "target_digest": "38ec6870ecfe057c1bbd523246212cd1c6bc16872f1f32942caa31b5b3dd1025"
+  },
+  "target_id": "proposition"
+}
