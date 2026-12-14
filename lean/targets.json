@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021956-ACAB-ErdosCoprimalityThresholdBoundedAlongInfiniteSubsequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "38ec6870ecfe057c1bbd523246212cd1c6bc16872f1f32942caa31b5b3dd1025",
+      "source": {
+        "revision": "24a5fa29ece474a4b369516d7a77e5ca82ee0219",
+        "path": "README.md",
+        "sha256": "1de1ff3447129ac701bb259f4bbe16168a9ec30427b9e0f9b67656a21c659038",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed page 200, second sentence of the paragraph beginning “It is possible”.",
+        "prior_credit": "Paul Erdős asked about nondivergence. Stijn C. gave a conditional argument using infinitely many Mersenne primes for the stronger threshold-three assertion.\n埃尔德什提出阈值的非发散问题。Stijn C. 在存在无穷多个梅森素数的条件下论证了更强的阈值三命题。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a fixed integer $B$ such that $h(n)\\le B$ for infinitely many positive integers $n$?",
+          "title": "Erdős’s question on an infinite bounded subsequence of the collective coprimality threshold",
+          "value": "This decides whether the minimum endpoint stays below a fixed bound for arbitrarily large exponents."
+        },
+        "zh": {
+          "statement": "是否存在固定整数 $B$，使得无穷多个正整数 $n$ 满足 $h(n)\\le B$？",
+          "title": "埃尔德什关于整体互素阈值是否存在无穷有界子序列的问题",
+          "value": "这项问题判定指数任意大时，整体互素的最小右端点能否反复落在同一固定界内。"
+        }
+      }
+    }
+  }
 }
